@@ -14,6 +14,13 @@ config/name="Scoundrel"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*uid://d3u1bq4r0u2rd"
+SaveManager="*uid://bk03di16mcy2r"
+GameState="*uid://vlv3xc8suy86"
+RunData="*uid://bb1eju0613x23"
+
 [display]
 
 window/size/viewport_width=1080
