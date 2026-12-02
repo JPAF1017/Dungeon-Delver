@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Scoundrel"
+run/main_scene="uid://b8xdsj2os1emk"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
