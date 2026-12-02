@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cxrwx1otov4ap"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_sphtu"]
+
+[resource]
+script = ExtResource("1_sphtu")
+faction = 1
+id = &"undead_12"
+display_name = "Dread Revenant"
+power_value = 12
+flavor_text = "Placeholder undead monster (Power 12)."

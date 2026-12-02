@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cxsaq2vlxujau"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_lqdgw"]
+
+[resource]
+script = ExtResource("1_lqdgw")
+id = &"beast_14"
+display_name = "Elder Dragon"
+power_value = 14
+flavor_text = "Placeholder beast monster (Power 14)."

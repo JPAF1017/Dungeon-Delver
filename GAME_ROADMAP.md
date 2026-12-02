@@ -38,7 +38,7 @@ Use these four words consistently across phase headings, milestones, and script 
 
 | Milestone | Target Phases | Scope & Deliverables | Tag | Status |
 |---|---|---|---|---|
-| **M0: Foundations & Components** | 0, 0.5 | Godot 4 mobile project, autoloads, data resources, core logic components | `v0.0.1` | `TODO` |
+| **M0: Foundations & Components** | 0, 0.5 | Godot 4 mobile project, autoloads, data resources, core logic components | `v0.0.1` | `IN_PROGRESS` |
 | **M1: Playable Core Loop** | 1, 2 | 44-encounter deck, 4-slot room, flee rule, barehanded & weapon combat, degradation, potion cap | `v0.1.0` | `TODO` |
 | **M2: Illustrated Mobile UI** | 3 | Custom Monster/Weapon/Potion illustrations, portrait HUD, touch tap/drag UX, animations | `v0.2.0` | `TODO` |
 | **M3: Scoring & Meta Loop** | 4 | Win/Loss scoring, Overheal Bonus (max 30), Tombstone/Victory screens, local high scores, seeded runs | `v0.3.0` | `TODO` |
@@ -47,23 +47,23 @@ Use these four words consistently across phase headings, milestones, and script 
 
 ---
 
-## Phase 0 — Foundation & Mobile Setup: `TODO`
+## Phase 0 — Foundation & Mobile Setup: `DONE`
 
 **Goal:** Establish the Godot 4 project scaffolding, portrait mobile viewport, global autoloads, and typed `Resource` data layer.
 
-### 0.1 — Project & Mobile Viewport Setup — `TODO`
+### 0.1 — Project & Mobile Viewport Setup — `DONE`
 - Configure Godot 4 with the **Mobile** renderer.
 - Set portrait base resolution (e.g., `1080×1920` or `720×1280`) with `canvas_items` stretch mode and `expand` aspect to support modern tall phones.
 - Enable touch-from-mouse emulation for rapid desktop testing.
 - Set up clean folder structure (`scenes/`, `scripts/`, `data/`, `assets/`, `tests/`).
 
-### 0.2 — Global Autoloads — `TODO`
+### 0.2 — Global Autoloads — `DONE`
 - `EventBus.gd`: Strictly decoupled signal bus for room transitions, combat events, health changes, and game-over triggers.
 - `GameState.gd`: Tracks high-level app state (`MENU`, `PLAYING`, `PAUSED`, `VICTORY`, `DEFEAT`).
 - `RunData.gd`: Holds active run state (current seed, turn count, avoided-last-room flag, potion-used-this-turn flag, difficulty ruleset).
 - `SaveManager.gd`: Persists high scores, run history, and settings (sound, haptics, strict `<` vs `<=` weapon rule) to `user://`.
 
-### 0.3 — Core Data Resources (`scripts/resources/`) — `TODO`
+### 0.3 — Core Data Resources (`scripts/resources/`) — `DONE`
 - `EncounterData.gd` (`Resource` base class): `id`, `display_name`, `encounter_type` (`MONSTER`, `WEAPON`, `POTION`), `power_value` (`int`), `illustration` (`Texture2D`), `flavor_text`.
 - `MonsterData.gd` (extends `EncounterData`): `faction` (`BEAST` / `UNDEAD` — replaces Spades/Clubs), `attack_sfx`.
 - `WeaponData.gd` (extends `EncounterData`): `weapon_class` (dagger, sword, axe, etc.), `equip_sfx`, `slash_sfx`.

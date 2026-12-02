@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://d0nsf1w456ihe"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_3j407"]
+
+[resource]
+script = ExtResource("1_3j407")
+faction = 1
+id = &"undead_09"
+display_name = "Bone Knight"
+power_value = 9
+flavor_text = "Placeholder undead monster (Power 9)."

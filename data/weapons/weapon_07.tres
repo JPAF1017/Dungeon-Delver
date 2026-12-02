@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bxgpjsbqbkqv7"]
+
+[ext_resource type="Script" uid="uid://6wtyxuk14pn" path="res://scripts/resources/WeaponData.gd" id="1_oo46p"]
+
+[resource]
+script = ExtResource("1_oo46p")
+weapon_class = 1
+id = &"weapon_07"
+display_name = "Tempered Longsword"
+encounter_type = 1
+power_value = 7
+flavor_text = "Placeholder weapon (Attack 7)."

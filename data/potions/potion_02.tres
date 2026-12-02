@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://cinu3r82p5okq"]
+
+[ext_resource type="Script" uid="uid://brcg5plnnawgl" path="res://scripts/resources/PotionData.gd" id="1_i8mji"]
+
+[resource]
+script = ExtResource("1_i8mji")
+id = &"potion_02"
+display_name = "Cracked Dropper"
+encounter_type = 2
+flavor_text = "Placeholder potion (Heal 2)."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://efgab35p1x6j"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_53p2q"]
+
+[resource]
+script = ExtResource("1_53p2q")
+id = &"beast_12"
+display_name = "Venom Wyvern"
+power_value = 12
+flavor_text = "Placeholder beast monster (Power 12)."

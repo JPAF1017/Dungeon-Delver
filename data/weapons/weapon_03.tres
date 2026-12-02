@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cyqy26kp5m566"]
+
+[ext_resource type="Script" uid="uid://6wtyxuk14pn" path="res://scripts/resources/WeaponData.gd" id="1_3lf34"]
+
+[resource]
+script = ExtResource("1_3lf34")
+id = &"weapon_03"
+display_name = "Bone Dagger"
+encounter_type = 1
+power_value = 3
+flavor_text = "Placeholder weapon (Attack 3)."

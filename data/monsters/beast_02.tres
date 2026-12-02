@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://colsqwkl5gg7m"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_lxx1w"]
+
+[resource]
+script = ExtResource("1_lxx1w")
+id = &"beast_02"
+display_name = "Cave Rat"
+flavor_text = "Placeholder beast monster (Power 2)."

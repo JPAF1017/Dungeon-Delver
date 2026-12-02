@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cubstmienewi1"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_4f0k6"]
+
+[resource]
+script = ExtResource("1_4f0k6")
+faction = 1
+id = &"undead_06"
+display_name = "Hollow Cultist"
+power_value = 6
+flavor_text = "Placeholder undead monster (Power 6)."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://b6ld0d0jt1x04"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_2mxay"]
+
+[resource]
+script = ExtResource("1_2mxay")
+id = &"beast_09"
+display_name = "Bog Troll"
+power_value = 9
+flavor_text = "Placeholder beast monster (Power 9)."

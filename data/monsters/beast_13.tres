@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://dyowbw7fnw72q"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_ixvtc"]
+
+[resource]
+script = ExtResource("1_ixvtc")
+id = &"beast_13"
+display_name = "Abyssal Behemoth"
+power_value = 13
+flavor_text = "Placeholder beast monster (Power 13)."

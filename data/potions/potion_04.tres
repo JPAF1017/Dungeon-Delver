@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://ib8yv32u0y7p"]
+
+[ext_resource type="Script" uid="uid://brcg5plnnawgl" path="res://scripts/resources/PotionData.gd" id="1_k2nwo"]
+
+[resource]
+script = ExtResource("1_k2nwo")
+id = &"potion_04"
+display_name = "Bitter Tonic"
+encounter_type = 2
+power_value = 4
+flavor_text = "Placeholder potion (Heal 4)."

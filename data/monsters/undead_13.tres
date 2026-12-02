@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://d1qkan64moxvo"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_wavow"]
+
+[resource]
+script = ExtResource("1_wavow")
+faction = 1
+id = &"undead_13"
+display_name = "Death Lord"
+power_value = 13
+flavor_text = "Placeholder undead monster (Power 13)."

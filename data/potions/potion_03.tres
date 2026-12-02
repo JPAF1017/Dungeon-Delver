@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://bo7ibys1qq0vm"]
+
+[ext_resource type="Script" uid="uid://brcg5plnnawgl" path="res://scripts/resources/PotionData.gd" id="1_1qha5"]
+
+[resource]
+script = ExtResource("1_1qha5")
+id = &"potion_03"
+display_name = "Herb Vial"
+encounter_type = 2
+power_value = 3
+flavor_text = "Placeholder potion (Heal 3)."

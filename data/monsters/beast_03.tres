@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://dlalr64holkta"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_8t2sw"]
+
+[resource]
+script = ExtResource("1_8t2sw")
+id = &"beast_03"
+display_name = "Tunnel Spider"
+power_value = 3
+flavor_text = "Placeholder beast monster (Power 3)."

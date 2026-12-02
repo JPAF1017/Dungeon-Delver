@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://2a751eby6id6"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_rgk1o"]
+
+[resource]
+script = ExtResource("1_rgk1o")
+faction = 1
+id = &"undead_14"
+display_name = "Arch Lich"
+power_value = 14
+flavor_text = "Placeholder undead monster (Power 14)."

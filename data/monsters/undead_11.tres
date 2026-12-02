@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://doho3lbgx4rc8"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_bnila"]
+
+[resource]
+script = ExtResource("1_bnila")
+faction = 1
+id = &"undead_11"
+display_name = "Blood Vampire"
+power_value = 11
+flavor_text = "Placeholder undead monster (Power 11)."

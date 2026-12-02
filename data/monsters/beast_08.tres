@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://c68a4tgnodg6r"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_xb5ds"]
+
+[resource]
+script = ExtResource("1_xb5ds")
+id = &"beast_08"
+display_name = "Stone Gargoyle"
+power_value = 8
+flavor_text = "Placeholder beast monster (Power 8)."

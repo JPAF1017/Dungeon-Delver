@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://bsev23iyvi3cp"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_wimxd"]
+
+[resource]
+script = ExtResource("1_wimxd")
+faction = 1
+id = &"undead_07"
+display_name = "Barrow Wight"
+power_value = 7
+flavor_text = "Placeholder undead monster (Power 7)."

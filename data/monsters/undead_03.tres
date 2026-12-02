@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://dnaqyjpnxq2mt"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_cb1g3"]
+
+[resource]
+script = ExtResource("1_cb1g3")
+faction = 1
+id = &"undead_03"
+display_name = "Rotting Thrall"
+power_value = 3
+flavor_text = "Placeholder undead monster (Power 3)."

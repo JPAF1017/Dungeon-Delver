@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://bgnd58uyjq0p5"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_12biv"]
+
+[resource]
+script = ExtResource("1_12biv")
+faction = 1
+id = &"undead_02"
+display_name = "Restless Skull"
+flavor_text = "Placeholder undead monster (Power 2)."

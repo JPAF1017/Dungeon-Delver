@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://b70lfj4cyj22p"]
+
+[ext_resource type="Script" uid="uid://brcg5plnnawgl" path="res://scripts/resources/PotionData.gd" id="1_ir6gm"]
+
+[resource]
+script = ExtResource("1_ir6gm")
+potion_tier = 1
+id = &"potion_07"
+display_name = "Alchemist Brew"
+encounter_type = 2
+power_value = 7
+flavor_text = "Placeholder potion (Heal 7)."

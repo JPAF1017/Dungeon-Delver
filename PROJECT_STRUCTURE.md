@@ -1,6 +1,6 @@
 # Project Structure & Progress Map
 
-> **Last verified:** 2026-12-02 (Initial planning)  
+> **Last verified:** 2026-12-03 (Phase 0 complete)  
 > **Companion doc:** `GAME_ROADMAP.md` (design plan & full feature specs)  
 > **Engine:** Godot 4 (Mobile renderer, Portrait) · **Main scene:** `scenes/main.tscn`  
 > **Autoloads (`project.godot`):** `EventBus`, `GameState`, `RunData`, `SaveManager`  
@@ -32,6 +32,7 @@ scoundrel-mobile/
 │       ├── victory_screen.tscn # Score + Overheal Bonus breakdown
 │       └── defeat_screen.tscn  # Tombstone + remaining monster penalty breakdown
 ├── scripts/
+│   ├── Main.gd                 # Root scene entry point & Phase 0 smoke check
 │   ├── autoload/
 │   │   ├── EventBus.gd
 │   │   ├── GameState.gd
@@ -43,6 +44,8 @@ scoundrel-mobile/
 │   │   ├── WeaponData.gd
 │   │   ├── PotionData.gd
 │   │   └── DungeonDeckConfig.gd
+│   ├── tools/
+│   │   └── GenerateDefaultDeck.gd # One-shot EditorScript generating the 44 .tres assets
 │   ├── components/
 │   │   ├── DungeonDeckComponent.gd
 │   │   ├── RoomManagerComponent.gd
@@ -107,20 +110,20 @@ Add a short header at the top of every component script so progress stays synced
 
 | Path | Role | Phase | Status |
 |---|---|---|---|
-| `scripts/autoload/EventBus.gd` | Global decoupled signal bus | 0.2 | `TODO` |
-| `scripts/autoload/GameState.gd` | High-level app state machine | 0.2 | `TODO` |
-| `scripts/autoload/RunData.gd` | Active run seed, turn flags, rule toggles | 0.2 | `TODO` |
-| `scripts/autoload/SaveManager.gd` | Local high scores, stats, and settings (`user://`) | 0.2 | `TODO` |
+| `scripts/autoload/EventBus.gd` | Global decoupled signal bus | 0.2 | `DONE` |
+| `scripts/autoload/GameState.gd` | High-level app state machine | 0.2 | `DONE` |
+| `scripts/autoload/RunData.gd` | Active run seed, turn flags, rule toggles | 0.2 | `DONE` |
+| `scripts/autoload/SaveManager.gd` | Local high scores, stats, and settings (`user://`) | 0.2 | `DONE` |
 
 ### Data Resources (`scripts/resources/`)
 
 | Path | Role | Phase | Status |
 |---|---|---|---|
-| `scripts/resources/EncounterData.gd` | Base resource for all 44 dungeon encounters | 0.3 | `TODO` |
-| `scripts/resources/MonsterData.gd` | Monster power (`2`–`14`), faction, art, SFX | 0.3 | `TODO` |
-| `scripts/resources/WeaponData.gd` | Weapon attack (`2`–`10`), art, SFX | 0.3 | `TODO` |
-| `scripts/resources/PotionData.gd` | Potion heal (`2`–`10`), art, SFX | 0.3 | `TODO` |
-| `scripts/resources/DungeonDeckConfig.gd` | Holds the 26 Monsters + 9 Weapons + 9 Potions | 0.3 | `TODO` |
+| `scripts/resources/EncounterData.gd` | Base resource for all 44 dungeon encounters | 0.3 | `DONE` |
+| `scripts/resources/MonsterData.gd` | Monster power (`2`–`14`), faction, art, SFX | 0.3 | `DONE` |
+| `scripts/resources/WeaponData.gd` | Weapon attack (`2`–`10`), art, SFX | 0.3 | `DONE` |
+| `scripts/resources/PotionData.gd` | Potion heal (`2`–`10`), art, SFX | 0.3 | `DONE` |
+| `scripts/resources/DungeonDeckConfig.gd` | Holds the 26 Monsters + 9 Weapons + 9 Potions | 0.3 | `DONE` |
 
 ### Core Logic Components (`scripts/components/` — Phase 0.5)
 

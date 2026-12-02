@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ch4nq7rwh4vrn"]
+
+[ext_resource type="Script" uid="uid://6wtyxuk14pn" path="res://scripts/resources/WeaponData.gd" id="1_lektf"]
+
+[resource]
+script = ExtResource("1_lektf")
+weapon_class = 2
+id = &"weapon_08"
+display_name = "Cleaving Battleaxe"
+encounter_type = 1
+power_value = 8
+flavor_text = "Placeholder weapon (Attack 8)."

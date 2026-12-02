@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://bc4vducs7xtxs"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_8crcp"]
+
+[resource]
+script = ExtResource("1_8crcp")
+faction = 1
+id = &"undead_04"
+display_name = "Crypt Skeleton"
+power_value = 4
+flavor_text = "Placeholder undead monster (Power 4)."

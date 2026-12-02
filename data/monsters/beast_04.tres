@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cmc7eeseoy0pg"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_ap3yr"]
+
+[resource]
+script = ExtResource("1_ap3yr")
+id = &"beast_04"
+display_name = "Rabid Hound"
+power_value = 4
+flavor_text = "Placeholder beast monster (Power 4)."

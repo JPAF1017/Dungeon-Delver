@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://ccg71yb5hvhs5"]
+
+[ext_resource type="Script" uid="uid://dv1mskj0cqgmh" path="res://scripts/resources/MonsterData.gd" id="1_th0tk"]
+
+[resource]
+script = ExtResource("1_th0tk")
+faction = 1
+id = &"undead_05"
+display_name = "Grave Ghoul"
+power_value = 5
+flavor_text = "Placeholder undead monster (Power 5)."
