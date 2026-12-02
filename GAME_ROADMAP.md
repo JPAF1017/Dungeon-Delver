@@ -74,7 +74,7 @@ Use these four words consistently across phase headings, milestones, and script 
 
 ---
 
-## Phase 0.5 — Component Library (Building Blocks): `TODO`
+## Phase 0.5 — Component Library (Building Blocks): `IN_PROGRESS`
 
 **Goal:** Build every reusable, self-contained logic node *before* assembling the main game scene. Components communicate via signals and never hardcode UI paths.
 
@@ -84,12 +84,12 @@ Use these four words consistently across phase headings, milestones, and script 
 
 ### Core Gameplay Components (`scripts/components/`)
 
-#### `DungeonDeckComponent` (Node) — `TODO`
+#### `DungeonDeckComponent` (Node) — `DONE`
 Manages the 44-encounter draw pile and discard pile.
 - **Methods:** `initialize_deck(config: DungeonDeckConfig, rng_seed: int)`, `draw(count: int) -> Array[EncounterData]`, `put_on_bottom(encounters: Array[EncounterData])`, `discard(encounter: EncounterData)`, `get_remaining_count() -> int`, `get_remaining_monsters() -> Array[MonsterData]`
 - **Signals:** `deck_initialized(total_count)`, `cards_drawn(encounters)`, `deck_emptied()`
 
-#### `RoomManagerComponent` (Node) — `TODO`
+#### `RoomManagerComponent` (Node) — `DONE`
 Controls the active 4-slot Dungeon Room and turn progression.
 - **State:** `slots: Array[EncounterData]` (size 4), `resolved_this_turn: int`, `can_flee: bool`, `fled_last_turn: bool`
 - **Methods:** `deal_room()`, `flee_room() -> bool`, `resolve_slot(slot_index: int)`, `is_room_complete() -> bool`

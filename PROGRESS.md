@@ -1,15 +1,15 @@
 # Progress
 
-> Last verified: 2026-12-03 (Phase 0 complete — portrait viewport, autoloads, 44-encounter deck config, and F5 smoke test verified)
+> Last verified: 2026-12-03 (Phase 0.5 Sub-task 1 complete — `DungeonDeckComponent`, `RoomManagerComponent`, and `tests/test_runner.tscn` passing)
 
 ## Current build state
 
 | Works today | Missing |
 |---|---|
-| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Core gameplay logic components & unit tests (Phase 0.5) |
+| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Remaining Phase 0.5 components & unit tests (`Health`, `WeaponSlot`, `PotionLimiter`, `CombatResolver`, `Scoring`) |
 | Global autoloads (`EventBus`, `SaveManager`, `GameState`, `RunData`) + JSON persistence (`user://save_data.json`) | Playable greybox dungeon loop & combat UI (Phases 1–2) |
 | Typed `EncounterData` resources + 44 generated `.tres` encounters & validated `dungeon_deck_default.tres` | Custom Monster, Weapon, and Potion illustrations (Phase 3) |
-| Minimal `scenes/main.tscn` bootstrap passing all Phase 0 runtime checks | Scoring screens, audio/juice, and mobile export (Phases 4–6) |
+| `DungeonDeckComponent`, `RoomManagerComponent`, and headless/editor `TestRunner` (`DeckValidation`, `RoomValidation` passing) | Scoring screens, audio/juice, and mobile export (Phases 4–6) |
 
 ## Present files
 
@@ -34,21 +34,29 @@ scoundrel/
 │   └── potions/                          # 9 PotionData .tres files (Power 2-10)
 ├── scenes/
 │   └── main.tscn                         # Root bootstrap scene (Phase 0 smoke test)
-└── scripts/
-    ├── Main.gd                           # Root entry point & Phase 0 startup verification
-    ├── autoload/
-    │   ├── EventBus.gd
-    │   ├── GameState.gd
-    │   ├── RunData.gd
-    │   └── SaveManager.gd
-    ├── resources/
-    │   ├── EncounterData.gd
-    │   ├── MonsterData.gd
-    │   ├── WeaponData.gd
-    │   ├── PotionData.gd
-    │   └── DungeonDeckConfig.gd
-    └── tools/
-        └── GenerateDefaultDeck.gd        # EditorScript generating the 44 placeholder .tres files
+├── scripts/
+│   ├── Main.gd                           # Root entry point & Phase 0 startup verification
+│   ├── autoload/
+│   │   ├── EventBus.gd
+│   │   ├── GameState.gd
+│   │   ├── RunData.gd
+│   │   └── SaveManager.gd
+│   ├── components/
+│   │   ├── DungeonDeckComponent.gd       # 44-encounter seeded shuffle, draw, bottom-cycle, discard
+│   │   └── RoomManagerComponent.gd       # 4-slot room deal, 3-of-4 carryover, flee lock
+│   ├── resources/
+│   │   ├── EncounterData.gd
+│   │   ├── MonsterData.gd
+│   │   ├── WeaponData.gd
+│   │   ├── PotionData.gd
+│   │   └── DungeonDeckConfig.gd
+│   └── tools/
+│       └── GenerateDefaultDeck.gd        # EditorScript generating the 44 placeholder .tres files
+└── tests/
+    ├── test_runner.tscn                  # Isolated component test scene (F6 / --headless)
+    ├── TestRunner.gd                     # Zero-dependency assertion harness
+    ├── DeckValidation.gd                 # DungeonDeckComponent unit tests
+    └── RoomValidation.gd                 # RoomManagerComponent unit tests
 ```
 
 ## Known gaps and shortcuts
@@ -57,9 +65,9 @@ scoundrel/
 
 ## Next three tasks
 
-1. **Phase 0.5 (Deck & Room):** Build and unit-test `DungeonDeckComponent` and `RoomManagerComponent` (44-card shuffle, 3-of-4 resolution, consecutive flee lock).
-2. **Phase 0.5 (Vitality & Gear):** Build and unit-test `HealthComponent`, `WeaponSlotComponent` (strict `<` degradation), and `PotionLimiterComponent` (1-per-room cap).
-3. **Phase 0.5 (Combat & Scoring):** Build and unit-test `CombatResolverComponent` and `ScoringComponent` (defeat penalty + max-30 overheal victory bonus), completing Milestone `M0`.
+1. **Phase 0.5 (Vitality & Gear):** Build and unit-test `HealthComponent`, `WeaponSlotComponent` (strict `<` degradation), and `PotionLimiterComponent` (1-per-room cap).
+2. **Phase 0.5 (Combat & Scoring):** Build and unit-test `CombatResolverComponent` and `ScoringComponent` (defeat penalty + max-30 overheal victory bonus), completing Milestone `M0`.
+3. **Phase 1 (Core Dungeon Loop):** Assemble `DungeonDeckComponent` and `RoomManagerComponent` inside `scenes/game/dungeon_run.tscn` for a playable greybox 44-encounter run.
 
 ## Blockers
 

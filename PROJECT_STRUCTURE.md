@@ -1,6 +1,6 @@
 # Project Structure & Progress Map
 
-> **Last verified:** 2026-12-03 (Phase 0 complete)  
+> **Last verified:** 2026-12-03 (Phase 0.5 Sub-task 1 complete)  
 > **Companion doc:** `GAME_ROADMAP.md` (design plan & full feature specs)  
 > **Engine:** Godot 4 (Mobile renderer, Portrait) · **Main scene:** `scenes/main.tscn`  
 > **Autoloads (`project.godot`):** `EventBus`, `GameState`, `RunData`, `SaveManager`  
@@ -81,10 +81,13 @@ scoundrel-mobile/
 │   └── fonts/                      # Mobile-legible UI fonts
 └── tests/
     ├── test_runner.tscn            # Headless/isolated validation runner
+    ├── TestRunner.gd               # Zero-dependency assertion harness
     ├── DeckValidation.gd
     ├── RoomValidation.gd
+    ├── HealthValidation.gd
     ├── WeaponDegradationValidation.gd
     ├── PotionLimiterValidation.gd
+    ├── CombatResolverValidation.gd
     └── ScoringValidation.gd
 ```
 
@@ -129,8 +132,8 @@ Add a short header at the top of every component script so progress stays synced
 
 | Path | Role | Phase | Status |
 |---|---|---|---|
-| `scripts/components/DungeonDeckComponent.gd` | 44-encounter shuffle, draw, bottom-cycle, discard | 0.5 | `TODO` |
-| `scripts/components/RoomManagerComponent.gd` | 4-slot room deal, 3-of-4 resolution, flee lock | 0.5 | `TODO` |
+| `scripts/components/DungeonDeckComponent.gd` | 44-encounter shuffle, draw, bottom-cycle, discard | 0.5 | `DONE` |
+| `scripts/components/RoomManagerComponent.gd` | 4-slot room deal, 3-of-4 resolution, flee lock | 0.5 | `DONE` |
 | `scripts/components/HealthComponent.gd` | Player HP (`0`–`20`), damage, clamped healing | 0.5 | `TODO` |
 | `scripts/components/WeaponSlotComponent.gd` | Equipped weapon, trophy stack, `<` degradation | 0.5 | `TODO` |
 | `scripts/components/PotionLimiterComponent.gd` | Enforces 1-potion-per-room healing cap | 0.5 | `TODO` |
