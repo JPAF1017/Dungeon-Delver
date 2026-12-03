@@ -96,17 +96,17 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 2
 
-[node name="VitalityBar" type="HBoxContainer" parent="MarginContainer/RootLayout/TopBar" unique_id=542429131]
+[node name="VitalityBar" type="HBoxContainer" parent="MarginContainer/RootLayout" unique_id=542429131]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HpLabel" type="Label" parent="MarginContainer/RootLayout/TopBar/VitalityBar" unique_id=323740720]
+[node name="HpLabel" type="Label" parent="MarginContainer/RootLayout/VitalityBar" unique_id=323740720]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 30
 
-[node name="PotionStatusLabel" type="Label" parent="MarginContainer/RootLayout/TopBar/VitalityBar" unique_id=1479908836]
+[node name="PotionStatusLabel" type="Label" parent="MarginContainer/RootLayout/VitalityBar" unique_id=1479908836]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
