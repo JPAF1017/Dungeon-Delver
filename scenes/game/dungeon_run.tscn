@@ -56,10 +56,6 @@ health = NodePath("../HealthComponent")
 [node name="ScoringComponent" type="Node" parent="Components" unique_id=1208633273]
 script = ExtResource("9_4hv7j")
 
-[node name="CombatPrompt" parent="." unique_id=1680804859 instance=ExtResource("10_m61dk")]
-unique_name_in_owner = true
-layout_mode = 1
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=548349686]
 layout_mode = 1
 anchors_preset = 15
@@ -167,3 +163,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 text = "New Run"
+
+[node name="CombatPrompt" parent="." unique_id=1680804859 instance=ExtResource("10_m61dk")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
