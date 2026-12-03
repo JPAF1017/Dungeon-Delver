@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c8nmnru880rks"]
+
+[node name="WeaponTray" type="PanelContainer" unique_id=1821758042]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1985136661]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1787373713]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WeaponLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1005690099]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="CapLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=876329340]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="TrophyLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=542999969]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
