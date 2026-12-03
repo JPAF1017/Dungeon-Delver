@@ -1,6 +1,6 @@
 # Project Structure & Progress Map
 
-> **Last verified:** 2026-12-03 (Milestone M0 / Phase 0.5 complete)  
+> **Last verified:** 2026-12-03 (Phase 1 complete)  
 > **Companion doc:** `GAME_ROADMAP.md` (design plan & full feature specs)  
 > **Engine:** Godot 4 (Mobile renderer, Portrait) · **Main scene:** `scenes/main.tscn`  
 > **Autoloads (`project.godot`):** `EventBus`, `GameState`, `RunData`, `SaveManager`  
@@ -139,6 +139,14 @@ Add a short header at the top of every component script so progress stays synced
 | `scripts/components/PotionLimiterComponent.gd` | Enforces 1-potion-per-room healing cap | 0.5 | `DONE` |
 | `scripts/components/CombatResolverComponent.gd` | Barehanded vs. Weapon damage preview & execution | 0.5 | `DONE` |
 | `scripts/components/ScoringComponent.gd` | Defeat penalty, standard win, overheal bonus (30) | 0.5 | `DONE` |
+
+### Gameplay Scripts (`scripts/game/` — Phases 1–2)
+
+| Path | Role | Phase | Status |
+|---|---|---|---|
+| `scripts/game/DungeonRun.gd` | Orchestrates components, room grid, HUD, and autoloads | 1 | `DONE` |
+| `scripts/game/EncounterTile.gd` | Renders Monster/Weapon/Potion tile & tap input | 1 | `DONE` |
+| `scripts/game/WeaponTray.gd` | Visualizes equipped weapon & degradation cap | 2 | `TODO` |
 
 ---
 
