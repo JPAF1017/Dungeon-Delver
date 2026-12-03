@@ -1,13 +1,17 @@
 extends Control
 
 const DEFAULT_DECK_PATH: String = "res://data/dungeon_deck_default.tres"
+const DUNGEON_RUN_SCENE_PATH: String = "res://scenes/game/dungeon_run.tscn"
+
+var _current_screen: Node = null
 
 
 func _ready() -> void:
-	_run_phase_0_smoke_check()
+	if _run_phase_0_smoke_check():
+		_mount_screen(DUNGEON_RUN_SCENE_PATH)
 
 
-func _run_phase_0_smoke_check() -> void:
+func _run_phase_0_smoke_check() -> bool:
 	var all_passed: bool = true
 
 	if EventBus == null or SaveManager == null or GameState == null or RunData == null:
@@ -41,3 +45,22 @@ func _run_phase_0_smoke_check() -> void:
 
 	if all_passed:
 		print("[Phase 0] ALL CHECKS PASSED.")
+
+	return all_passed
+
+
+func _mount_screen(scene_path: String) -> void:
+	if not ResourceLoader.exists(scene_path):
+		push_error("[Main] Missing scene at '%s'." % scene_path)
+		return
+
+	var packed: PackedScene = load(scene_path) as PackedScene
+	if packed == null:
+		push_error("[Main] Failed to load PackedScene at '%s'." % scene_path)
+		return
+
+	if _current_screen != null:
+		_current_screen.queue_free()
+
+	_current_screen = packed.instantiate()
+	add_child(_current_screen)
