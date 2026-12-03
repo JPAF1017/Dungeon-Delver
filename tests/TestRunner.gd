@@ -29,6 +29,9 @@ func run_all_suites() -> void:
 	var suites: Array[RefCounted] = [
 		DeckValidationScript.new(),
 		RoomValidationScript.new(),
+		HealthValidationScript.new(),
+		WeaponDegradationValidationScript.new(),
+		PotionLimiterValidationScript.new(),
 	]
 
 	for suite: RefCounted in suites:
