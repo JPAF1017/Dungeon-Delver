@@ -38,7 +38,7 @@ Use these four words consistently across phase headings, milestones, and script 
 
 | Milestone | Target Phases | Scope & Deliverables | Tag | Status |
 |---|---|---|---|---|
-| **M0: Foundations & Components** | 0, 0.5 | Godot 4 mobile project, autoloads, data resources, core logic components | `v0.0.1` | `IN_PROGRESS` |
+| **M0: Foundations & Components** | 0, 0.5 | Godot 4 mobile project, autoloads, data resources, core logic components | `v0.0.1` | `DONE` |
 | **M1: Playable Core Loop** | 1, 2 | 44-encounter deck, 4-slot room, flee rule, barehanded & weapon combat, degradation, potion cap | `v0.1.0` | `TODO` |
 | **M2: Illustrated Mobile UI** | 3 | Custom Monster/Weapon/Potion illustrations, portrait HUD, touch tap/drag UX, animations | `v0.2.0` | `TODO` |
 | **M3: Scoring & Meta Loop** | 4 | Win/Loss scoring, Overheal Bonus (max 30), Tombstone/Victory screens, local high scores, seeded runs | `v0.3.0` | `TODO` |
@@ -74,7 +74,7 @@ Use these four words consistently across phase headings, milestones, and script 
 
 ---
 
-## Phase 0.5 — Component Library (Building Blocks): `IN_PROGRESS`
+## Phase 0.5 — Component Library (Building Blocks): `DONE`
 
 **Goal:** Build every reusable, self-contained logic node *before* assembling the main game scene. Components communicate via signals and never hardcode UI paths.
 
@@ -121,7 +121,7 @@ Enforces the one-potion-per-room healing cap.
 - **Signals:** `potion_healed(potion, amount_healed)`, `potion_wasted(potion)`
 - **Rules enforced:** First potion heals up to `max_hp`; any additional potion selected in the same room is discarded with `0` healing.
 
-#### `CombatResolverComponent` (Node) — `TODO`
+#### `CombatResolverComponent` (Node) — `DONE`
 Pure combat calculation node bridging `WeaponSlotComponent` and `HealthComponent`.
 - **Methods:** `preview_damage(monster: MonsterData, use_weapon: bool) -> int`, `fight_barehanded(monster: MonsterData)`, `fight_with_weapon(monster: MonsterData) -> bool`
 - **Signals:** `combat_resolved(monster, damage_taken, used_weapon)`
@@ -129,7 +129,7 @@ Pure combat calculation node bridging `WeaponSlotComponent` and `HealthComponent
   - Barehanded: `damage = monster.power_value`
   - Armed: `damage = max(0, monster.power_value - weapon.power_value)`
 
-#### `ScoringComponent` (Node) — `TODO`
+#### `ScoringComponent` (Node) — `DONE`
 Calculates final run score on Victory or Defeat.
 - **Methods:** `calculate_defeat_score(final_hp: int, remaining_monsters: Array[MonsterData]) -> int`, `calculate_victory_score(final_hp: int, last_resolved: EncounterData) -> int`
 - **Rules enforced:**
