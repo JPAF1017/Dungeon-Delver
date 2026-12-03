@@ -6,17 +6,29 @@ const DEFAULT_DECK_PATH: String = "res://data/dungeon_deck_default.tres"
 @export var deck_config: DungeonDeckConfig = null
 @export var deck_component: DungeonDeckComponent = null
 @export var room_manager: RoomManagerComponent = null
+@export var health_component: HealthComponent = null
+@export var weapon_slot: WeaponSlotComponent = null
+@export var potion_limiter: PotionLimiterComponent = null
+@export var combat_resolver: CombatResolverComponent = null
+@export var scoring_component: ScoringComponent = null
 
 @onready var _room_label: Label = %RoomLabel
 @onready var _deck_label: Label = %DeckLabel
 @onready var _seed_label: Label = %SeedLabel
+@onready var _hp_label: Label = %HpLabel
+@onready var _potion_status_label: Label = %PotionStatusLabel
 @onready var _status_label: Label = %StatusLabel
 @onready var _room_grid: GridContainer = %RoomGrid
+@onready var _weapon_tray: WeaponTray = %WeaponTray
 @onready var _flee_button: Button = %FleeButton
 @onready var _new_run_button: Button = %NewRunButton
+@onready var _combat_prompt: CombatPrompt = %CombatPrompt
 
 var _tiles: Array[EncounterTile] = []
 var _run_finished: bool = false
+var _last_resolved_encounter: EncounterData = null
+var _active_combat_monster: MonsterData = null
+var _last_feedback: String = ""
 
 
 func _ready() -> void:
