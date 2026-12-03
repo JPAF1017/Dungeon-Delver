@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c8nmnru880rks"]
 
+[ext_resource type="Script" uid="uid://bn70qagjbpf88" path="res://scripts/game/WeaponTray.gd" id="1_xhq4x"]
+
 [node name="WeaponTray" type="PanelContainer" unique_id=1821758042]
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_xhq4x")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1985136661]
 layout_mode = 2
