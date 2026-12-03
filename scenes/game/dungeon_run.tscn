@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bg6l81dgi8cgs"]
+
+[ext_resource type="Script" uid="uid://bwm8npmln5leq" path="res://scripts/components/DungeonDeckComponent.gd" id="1_mseqo"]
+[ext_resource type="Script" uid="uid://dbfji3x648m0" path="res://scripts/game/DungeonRun.gd" id="1_yldtk"]
+[ext_resource type="Resource" uid="uid://bcln124rw1nh5" path="res://data/dungeon_deck_default.tres" id="2_4ktpg"]
+[ext_resource type="Script" uid="uid://bkme315shrq8w" path="res://scripts/components/RoomManagerComponent.gd" id="2_jbfq0"]
+[ext_resource type="PackedScene" uid="uid://sxhi5158mdy6" path="res://scenes/game/encounter_tile.tscn" id="3_yldtk"]
+
+[node name="DungeonRun" type="Control" unique_id=672962588 node_paths=PackedStringArray("deck_component", "room_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yldtk")
+deck_config = ExtResource("2_4ktpg")
+deck_component = NodePath("Components/DungeonDeckComponent")
+room_manager = NodePath("Components/RoomManagerComponent")
+
+[node name="Components" type="Node" parent="." unique_id=1912082551]
+
+[node name="DungeonDeckComponent" type="Node" parent="Components" unique_id=1414327425]
+script = ExtResource("1_mseqo")
+
+[node name="RoomManagerComponent" type="Node" parent="Components" unique_id=1827917523 node_paths=PackedStringArray("deck")]
+script = ExtResource("2_jbfq0")
+deck = NodePath("../DungeonDeckComponent")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=548349686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="RootLayout" type="VBoxContainer" parent="MarginContainer" unique_id=1693895127]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/RootLayout" unique_id=2093077350]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RoomLabel" type="Label" parent="MarginContainer/RootLayout/TopBar" unique_id=976696098]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+
+[node name="DeckLabel" type="Label" parent="MarginContainer/RootLayout/TopBar" unique_id=2019382454]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="SeedLabel" type="Label" parent="MarginContainer/RootLayout/TopBar" unique_id=816650054]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/RootLayout" unique_id=840870350]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="RoomGrid" type="GridContainer" parent="MarginContainer/RootLayout" unique_id=1775642448]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Tile0" parent="MarginContainer/RootLayout/RoomGrid" unique_id=1711803919 instance=ExtResource("3_yldtk")]
+layout_mode = 2
+
+[node name="Tile1" parent="MarginContainer/RootLayout/RoomGrid" unique_id=1287204048 instance=ExtResource("3_yldtk")]
+layout_mode = 2
+
+[node name="Tile2" parent="MarginContainer/RootLayout/RoomGrid" unique_id=242897312 instance=ExtResource("3_yldtk")]
+layout_mode = 2
+
+[node name="Tile3" parent="MarginContainer/RootLayout/RoomGrid" unique_id=1197904021 instance=ExtResource("3_yldtk")]
+layout_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer/RootLayout" unique_id=1649806776]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FleeButton" type="Button" parent="MarginContainer/RootLayout/BottomBar" unique_id=1992878858]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Flee Room"
+
+[node name="NewRunButton" type="Button" parent="MarginContainer/RootLayout/BottomBar" unique_id=37930531]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "New Run"
