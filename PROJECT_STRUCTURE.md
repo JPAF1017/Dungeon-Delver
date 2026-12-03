@@ -1,6 +1,6 @@
 # Project Structure & Progress Map
 
-> **Last verified:** 2026-12-03 (Phase 0.5 Sub-task 1 complete)  
+> **Last verified:** 2026-12-03 (Phase 0.5 Sub-task 2 complete)  
 > **Companion doc:** `GAME_ROADMAP.md` (design plan & full feature specs)  
 > **Engine:** Godot 4 (Mobile renderer, Portrait) · **Main scene:** `scenes/main.tscn`  
 > **Autoloads (`project.godot`):** `EventBus`, `GameState`, `RunData`, `SaveManager`  
@@ -134,9 +134,9 @@ Add a short header at the top of every component script so progress stays synced
 |---|---|---|---|
 | `scripts/components/DungeonDeckComponent.gd` | 44-encounter shuffle, draw, bottom-cycle, discard | 0.5 | `DONE` |
 | `scripts/components/RoomManagerComponent.gd` | 4-slot room deal, 3-of-4 resolution, flee lock | 0.5 | `DONE` |
-| `scripts/components/HealthComponent.gd` | Player HP (`0`–`20`), damage, clamped healing | 0.5 | `TODO` |
-| `scripts/components/WeaponSlotComponent.gd` | Equipped weapon, trophy stack, `<` degradation | 0.5 | `TODO` |
-| `scripts/components/PotionLimiterComponent.gd` | Enforces 1-potion-per-room healing cap | 0.5 | `TODO` |
+| `scripts/components/HealthComponent.gd` | Player HP (`0`–`20`), damage, clamped healing | 0.5 | `DONE` |
+| `scripts/components/WeaponSlotComponent.gd` | Equipped weapon, trophy stack, `<` degradation | 0.5 | `DONE` |
+| `scripts/components/PotionLimiterComponent.gd` | Enforces 1-potion-per-room healing cap | 0.5 | `DONE` |
 | `scripts/components/CombatResolverComponent.gd` | Barehanded vs. Weapon damage preview & execution | 0.5 | `TODO` |
 | `scripts/components/ScoringComponent.gd` | Defeat penalty, standard win, overheal bonus (30) | 0.5 | `TODO` |
 

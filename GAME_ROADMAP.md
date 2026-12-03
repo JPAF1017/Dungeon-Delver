@@ -99,14 +99,14 @@ Controls the active 4-slot Dungeon Room and turn progression.
   - Resolving 3 of 4 slots ends the turn and carries the 4th encounter into the next room.
   - On the final room (deck empty), all remaining encounters must be resolved.
 
-#### `HealthComponent` (Node) — `TODO`
+#### `HealthComponent` (Node) — `DONE`
 Single source of truth for player vitality.
 - **Exports:** `max_hp: int = 20`, `current_hp: int = 20`
 - **Methods:** `take_damage(amount: int)`, `heal(amount: int) -> int`, `reset()`
 - **Signals:** `health_changed(current, max)`, `damaged(amount)`, `healed(amount)`, `died()`
 - **Notes:** Strictly clamps healing at `max_hp` (20).
 
-#### `WeaponSlotComponent` (Node) — `TODO`
+#### `WeaponSlotComponent` (Node) — `DONE`
 Manages the player's equipped Weapon and its slain Monster trophy stack.
 - **State:** `equipped_weapon: WeaponData`, `slain_monsters: Array[MonsterData]`
 - **Exports:** `strict_descending: bool = true` (`true` = `<` original rule; `false` = `<=` relaxed toggle)
@@ -114,7 +114,7 @@ Manages the player's equipped Weapon and its slain Monster trophy stack.
 - **Signals:** `weapon_equipped(weapon, discarded_items)`, `monster_stacked(monster, new_power_cap)`
 - **Rules enforced:** Equipping a new weapon immediately discards the old weapon and all monsters stacked on it.
 
-#### `PotionLimiterComponent` (Node) — `TODO`
+#### `PotionLimiterComponent` (Node) — `DONE`
 Enforces the one-potion-per-room healing cap.
 - **State:** `used_potion_this_turn: bool`
 - **Methods:** `attempt_drink(potion: PotionData, health: HealthComponent) -> int`, `reset_turn()`
