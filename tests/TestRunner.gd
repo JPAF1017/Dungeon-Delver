@@ -3,6 +3,9 @@ extends Node
 
 const DeckValidationScript: GDScript = preload("res://tests/DeckValidation.gd")
 const RoomValidationScript: GDScript = preload("res://tests/RoomValidation.gd")
+const HealthValidationScript: GDScript = preload("res://tests/HealthValidation.gd")
+const WeaponDegradationValidationScript: GDScript = preload("res://tests/WeaponDegradationValidation.gd")
+const PotionLimiterValidationScript: GDScript = preload("res://tests/PotionLimiterValidation.gd")
 
 var _current_suite: String = ""
 var _suite_passed: int = 0
