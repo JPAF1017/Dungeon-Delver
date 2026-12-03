@@ -5,8 +5,15 @@
 [ext_resource type="Resource" uid="uid://bcln124rw1nh5" path="res://data/dungeon_deck_default.tres" id="2_4ktpg"]
 [ext_resource type="Script" uid="uid://bkme315shrq8w" path="res://scripts/components/RoomManagerComponent.gd" id="2_jbfq0"]
 [ext_resource type="PackedScene" uid="uid://sxhi5158mdy6" path="res://scenes/game/encounter_tile.tscn" id="3_yldtk"]
+[ext_resource type="Script" uid="uid://dx71eefkhqqb2" path="res://scripts/components/HealthComponent.gd" id="5_12hnb"]
+[ext_resource type="Script" uid="uid://cxbrtcvf8m8vj" path="res://scripts/components/WeaponSlotComponent.gd" id="6_d4ebf"]
+[ext_resource type="Script" uid="uid://beun5h5elonhf" path="res://scripts/components/PotionLimiterComponent.gd" id="7_ssvjd"]
+[ext_resource type="Script" uid="uid://bwme8o8fai7ku" path="res://scripts/components/CombatResolverComponent.gd" id="8_jwcnl"]
+[ext_resource type="Script" uid="uid://cdntebwjwlvsk" path="res://scripts/components/ScoringComponent.gd" id="9_4hv7j"]
+[ext_resource type="PackedScene" uid="uid://c23cxo5oul2oe" path="res://scenes/game/combat_prompt.tscn" id="10_m61dk"]
+[ext_resource type="PackedScene" uid="uid://c8nmnru880rks" path="res://scenes/game/weapon_tray.tscn" id="12_x1nsi"]
 
-[node name="DungeonRun" type="Control" unique_id=672962588 node_paths=PackedStringArray("deck_component", "room_manager")]
+[node name="DungeonRun" type="Control" unique_id=672962588 node_paths=PackedStringArray("deck_component", "room_manager", "health_component", "weapon_slot", "potion_limiter", "combat_resolver", "scoring_component")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +24,11 @@ script = ExtResource("1_yldtk")
 deck_config = ExtResource("2_4ktpg")
 deck_component = NodePath("Components/DungeonDeckComponent")
 room_manager = NodePath("Components/RoomManagerComponent")
+health_component = NodePath("Components/HealthComponent")
+weapon_slot = NodePath("Components/WeaponSlotComponent")
+potion_limiter = NodePath("Components/PotionLimiterComponent")
+combat_resolver = NodePath("Components/CombatResolverComponent")
+scoring_component = NodePath("Components/ScoringComponent")
 
 [node name="Components" type="Node" parent="." unique_id=1912082551]
 
@@ -26,6 +38,27 @@ script = ExtResource("1_mseqo")
 [node name="RoomManagerComponent" type="Node" parent="Components" unique_id=1827917523 node_paths=PackedStringArray("deck")]
 script = ExtResource("2_jbfq0")
 deck = NodePath("../DungeonDeckComponent")
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=1518186768]
+script = ExtResource("5_12hnb")
+
+[node name="WeaponSlotComponent" type="Node" parent="Components" unique_id=561027098]
+script = ExtResource("6_d4ebf")
+
+[node name="PotionLimiterComponent" type="Node" parent="Components" unique_id=1934411984]
+script = ExtResource("7_ssvjd")
+
+[node name="CombatResolverComponent" type="Node" parent="Components" unique_id=1447825736 node_paths=PackedStringArray("weapon_slot", "health")]
+script = ExtResource("8_jwcnl")
+weapon_slot = NodePath("../WeaponSlotComponent")
+health = NodePath("../HealthComponent")
+
+[node name="ScoringComponent" type="Node" parent="Components" unique_id=1208633273]
+script = ExtResource("9_4hv7j")
+
+[node name="CombatPrompt" parent="." unique_id=1680804859 instance=ExtResource("10_m61dk")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=548349686]
 layout_mode = 1
@@ -67,11 +100,29 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 2
 
+[node name="VitalityBar" type="HBoxContainer" parent="MarginContainer/RootLayout/TopBar" unique_id=542429131]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HpLabel" type="Label" parent="MarginContainer/RootLayout/TopBar/VitalityBar" unique_id=323740720]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+
+[node name="PotionStatusLabel" type="Label" parent="MarginContainer/RootLayout/TopBar/VitalityBar" unique_id=1479908836]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+
 [node name="StatusLabel" type="Label" parent="MarginContainer/RootLayout" unique_id=840870350]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="RoomGrid" type="GridContainer" parent="MarginContainer/RootLayout" unique_id=1775642448]
 unique_name_in_owner = true
@@ -91,6 +142,10 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Tile3" parent="MarginContainer/RootLayout/RoomGrid" unique_id=1197904021 instance=ExtResource("3_yldtk")]
+layout_mode = 2
+
+[node name="WeaponTray" parent="MarginContainer/RootLayout" unique_id=1821758042 instance=ExtResource("12_x1nsi")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="BottomBar" type="HBoxContainer" parent="MarginContainer/RootLayout" unique_id=1649806776]
