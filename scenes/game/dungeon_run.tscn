@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c23cxo5oul2oe" path="res://scenes/game/combat_prompt.tscn" id="10_m61dk"]
 [ext_resource type="PackedScene" uid="uid://c8nmnru880rks" path="res://scenes/game/weapon_tray.tscn" id="12_x1nsi"]
 [ext_resource type="PackedScene" uid="uid://vd531un54xvf" path="res://scenes/ui/defeat_screen.tscn" id="13_ssvjd"]
-[ext_resource type="PackedScene" uid="uid://b6d3butd06dxg" path="res://scenes/ui/victory_scene.tscn" id="14_jwcnl"]
+[ext_resource type="PackedScene" uid="uid://b6d3butd06dxg" path="res://scenes/ui/victory_screen.tscn" id="14_jwcnl"]
 
 [node name="DungeonRun" type="Control" unique_id=672962588 node_paths=PackedStringArray("deck_component", "room_manager", "health_component", "weapon_slot", "potion_limiter", "combat_resolver", "scoring_component")]
 layout_mode = 3
@@ -174,13 +174,6 @@ layout_mode = 1
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="VictoryScene" parent="." unique_id=1529021690 instance=ExtResource("14_jwcnl")]
+[node name="VictoryScreen" parent="." unique_id=1529021690 instance=ExtResource("14_jwcnl")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
-grow_horizontal = 2
-grow_vertical = 2

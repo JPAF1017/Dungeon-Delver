@@ -51,7 +51,8 @@ theme_override_font_sizes/font_size = 26
 text = "★ NEW BEST SCORE! ★"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=967770543]
+[node name="KillerIcon" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=967770543]
+unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
@@ -103,7 +104,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Copy Seed"
 
-[node name="ReplayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=286796953]
+[node name="ReplaySeedButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=286796953]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2

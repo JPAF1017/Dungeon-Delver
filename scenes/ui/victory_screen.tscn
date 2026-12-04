@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cfrvyy5dd0bie" path="res://scripts/ui/VictoryScreen.gd" id="1_erjqy"]
 
-[node name="VictoryScene" type="ColorRect" unique_id=1529021690]
+[node name="VictoryScreen" type="ColorRect" unique_id=1529021690]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.6862745)
 script = ExtResource("1_erjqy")
 
@@ -86,7 +88,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Copy Seed"
 
-[node name="ReplayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1700945476]
+[node name="ReplaySeedButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1700945476]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
