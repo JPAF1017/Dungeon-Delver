@@ -1,15 +1,15 @@
 # Progress
 
-> Last verified: 2026-12-03 (Phase 1 complete — playable 44-encounter greybox dungeon loop via `Main` → `DungeonRun` + `EncounterTile`)
+> Last verified: 2026-12-03 (Milestone M1 / Phase 2 complete — full Scoundrel ruleset playable: CombatPrompt, WeaponTray, HP, degradation, potion cap, and live scoring)
 
 ## Current build state
 
 | Works today | Missing |
 |---|---|
-| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Interactive combat prompt, weapon tray, HP display, and potion cap UI (Phase 2) |
+| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Victory/Defeat screens, Title screen, local leaderboard, and seeded-run UI (Phase 4) |
 | Global autoloads (`EventBus`, `SaveManager`, `GameState`, `RunData`) + 44-encounter `DungeonDeckConfig` (`.tres`) | Custom Monster, Weapon, and Potion illustrations, portrait HUD, and animations (Phase 3) |
-| All 7 Phase 0.5 logic components + `TestRunner` (7/7 suites passing) | Victory/Defeat scoring screens, local leaderboard, and seeded runs (Phase 4) |
-| Playable Phase 1 greybox 44-encounter loop (`Main.gd` → `dungeon_run.tscn` + `encounter_tile.tscn`) | Audio, haptics, juice, and Android/iOS mobile export (Phases 5–6) |
+| All 7 Phase 0.5 logic components + `TestRunner` (7/7 suites passing) | Audio SFX/music, haptics, game feel, and Settings modal (Phase 5) |
+| Complete playable greybox core loop (`M1`: `DungeonRun`, `EncounterTile`, `WeaponTray`, `CombatPrompt`, live scoring) | Release signing, safe-area polish, and store-ready mobile export (Phase 6) |
 
 ## Present files
 
@@ -35,8 +35,10 @@ scoundrel/
 ├── scenes/
 │   ├── main.tscn                         # Root scene switcher (Phase 0 check -> DungeonRun)
 │   └── game/
+│       ├── combat_prompt.tscn            # Monster combat choice popup (Weapon vs Barehanded)
 │       ├── dungeon_run.tscn              # Playable greybox dungeon loop (2x2 room + actions)
-│       └── encounter_tile.tscn           # Reusable Monster / Weapon / Potion greybox tile
+│       ├── encounter_tile.tscn           # Reusable Monster / Weapon / Potion greybox tile
+│       └── weapon_tray.tscn              # Equipped weapon + trophy stack + degradation cap
 ├── scripts/
 │   ├── Main.gd                           # Root entry point, Phase 0 smoke check & screen host
 │   ├── autoload/
@@ -54,15 +56,18 @@ scoundrel/
 │   │   └── ScoringComponent.gd           # Defeat penalty, standard win, max-30 overheal bonus
 │   ├── game/
 │   │   ├── DungeonRun.gd                 # Orchestrates components, room grid, HUD, and autoloads
-│   │   └── EncounterTile.gd              # Renders Monster / Weapon / Potion tile & tap input
+│   │   ├── EncounterTile.gd              # Renders Monster / Weapon / Potion tile & tap input
+│   │   └── WeaponTray.gd                 # Visualizes equipped weapon & degradation cap
 │   ├── resources/
 │   │   ├── EncounterData.gd
 │   │   ├── MonsterData.gd
 │   │   ├── WeaponData.gd
 │   │   ├── PotionData.gd
 │   │   └── DungeonDeckConfig.gd
-│   └── tools/
-│       └── GenerateDefaultDeck.gd        # EditorScript generating the 44 placeholder .tres files
+│   ├── tools/
+│   │   └── GenerateDefaultDeck.gd        # EditorScript generating the 44 placeholder .tres files
+│   └── ui/
+│       └── CombatPrompt.gd               # Modal Monster engagement choice UI
 └── tests/
     ├── test_runner.tscn                  # Isolated component test scene (F6 / --headless)
     ├── TestRunner.gd                     # Zero-dependency assertion harness
@@ -81,9 +86,9 @@ scoundrel/
 
 ## Next three tasks
 
-1. **Phase 2 (Combat, Weapons & Potions):** Wire `HealthComponent`, `WeaponSlotComponent`, `PotionLimiterComponent`, and `CombatResolverComponent` into `dungeon_run.tscn` with `combat_prompt.tscn` and `weapon_tray.tscn` (completing Milestone `M1`).
-2. **Phase 3 (Illustrated Mobile UI):** Replace greybox placeholders with custom Monster/Weapon/Potion illustrations, portrait HUD, and `Tween` animations.
-3. **Phase 4 (End-of-Game, Scoring & Persistence):** Build Victory/Defeat screens using `ScoringComponent`, local Top-10 leaderboard via `SaveManager`, and seeded runs.
+1. **Phase 4A (End-of-Game Screens & Persistence):** Build `victory_screen.tscn`, `defeat_screen.tscn`, seed copy/replay, and `SaveManager.record_run()` persistence.
+2. **Phase 4B (Title Screen, Leaderboard & Seeded Runs):** Build `title_screen.tscn`, `high_scores.tscn`, custom seed input, Credits, and `Main.gd` navigation (completing Milestone `M3`).
+3. **Phase 3 (Illustrated Mobile UI):** Replace greybox placeholders with custom Monster/Weapon/Potion illustrations, portrait HUD, and `Tween` animations (Milestone `M2`).
 
 ## Blockers
 
