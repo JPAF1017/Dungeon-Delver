@@ -1,6 +1,6 @@
 # Project Structure & Progress Map
 
-> **Last verified:** 2026-12-03 (Milestone M1 / Phase 2 complete)  
+> **Last verified:** 2026-12-04 (Phase 4A complete)  
 > **Companion doc:** `GAME_ROADMAP.md` (design plan & full feature specs)  
 > **Engine:** Godot 4 (Mobile renderer, Portrait) · **Main scene:** `scenes/main.tscn`  
 > **Autoloads (`project.godot`):** `EventBus`, `GameState`, `RunData`, `SaveManager`  
@@ -154,8 +154,8 @@ Add a short header at the top of every component script so progress stays synced
 |---|---|---|---|
 | `scripts/ui/CombatPrompt.gd` | Monster combat choice popup (Weapon vs Barehanded) | 2 | `DONE` |
 | `scripts/ui/HUD.gd` | Portrait top bar (HP, Deck, Room, Pause) | 3 | `TODO` |
-| `scripts/ui/VictoryScreen.gd` | Victory score, Overheal bonus breakdown, seed replay | 4 | `TODO` |
-| `scripts/ui/DefeatScreen.gd` | Tombstone killer info, remaining monster penalty, restart | 4 | `TODO` |
+| `scripts/ui/VictoryScreen.gd` | Victory score, Overheal bonus breakdown, seed replay | 4 | `DONE` |
+| `scripts/ui/DefeatScreen.gd` | Tombstone killer info, remaining monster penalty, restart | 4 | `DONE` |
 
 ---
 

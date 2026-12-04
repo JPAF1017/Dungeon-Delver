@@ -1,15 +1,15 @@
 # Progress
 
-> Last verified: 2026-12-03 (Milestone M1 / Phase 2 complete — full Scoundrel ruleset playable: CombatPrompt, WeaponTray, HP, degradation, potion cap, and live scoring)
+> Last verified: 2026-12-04 (Phase 4A complete — `VictoryScreen`, `DefeatScreen`, seed copy/replay, and `SaveManager` run persistence working)
 
 ## Current build state
 
 | Works today | Missing |
 |---|---|
-| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Victory/Defeat screens, Title screen, local leaderboard, and seeded-run UI (Phase 4) |
+| Godot 4.7 Mobile renderer, portrait viewport (`1080×1920`, `540×960` desktop preview), touch emulation (`project.godot`) | Title screen, local Top-10 leaderboard, custom seed input, and Credits (Phase 4B) |
 | Global autoloads (`EventBus`, `SaveManager`, `GameState`, `RunData`) + 44-encounter `DungeonDeckConfig` (`.tres`) | Custom Monster, Weapon, and Potion illustrations, portrait HUD, and animations (Phase 3) |
 | All 7 Phase 0.5 logic components + `TestRunner` (7/7 suites passing) | Audio SFX/music, haptics, game feel, and Settings modal (Phase 5) |
-| Complete playable greybox core loop (`M1`: `DungeonRun`, `EncounterTile`, `WeaponTray`, `CombatPrompt`, live scoring) | Release signing, safe-area polish, and store-ready mobile export (Phase 6) |
+| Complete playable greybox core loop (`M1`) + Victory/Defeat screens, seed copy/replay, and `SaveManager` persistence (Phase 4A) | Release signing, safe-area polish, and store-ready mobile export (Phase 6) |
 
 ## Present files
 
@@ -34,11 +34,14 @@ scoundrel/
 │   └── potions/                          # 9 PotionData .tres files (Power 2-10)
 ├── scenes/
 │   ├── main.tscn                         # Root scene switcher (Phase 0 check -> DungeonRun)
-│   └── game/
-│       ├── combat_prompt.tscn            # Monster combat choice popup (Weapon vs Barehanded)
-│       ├── dungeon_run.tscn              # Playable greybox dungeon loop (2x2 room + actions)
-│       ├── encounter_tile.tscn           # Reusable Monster / Weapon / Potion greybox tile
-│       └── weapon_tray.tscn              # Equipped weapon + trophy stack + degradation cap
+│   ├── game/
+│   │   ├── combat_prompt.tscn            # Monster combat choice popup (Weapon vs Barehanded)
+│   │   ├── dungeon_run.tscn              # Playable greybox dungeon loop (2x2 room + actions)
+│   │   ├── encounter_tile.tscn           # Reusable Monster / Weapon / Potion greybox tile
+│   │   └── weapon_tray.tscn              # Equipped weapon + trophy stack + degradation cap
+│   └── ui/
+│       ├── defeat_screen.tscn            # Tombstone killer info, remaining penalty, seed replay
+│       └── victory_screen.tscn           # Victory score, Overheal bonus breakdown, seed replay
 ├── scripts/
 │   ├── Main.gd                           # Root entry point, Phase 0 smoke check & screen host
 │   ├── autoload/
@@ -67,7 +70,9 @@ scoundrel/
 │   ├── tools/
 │   │   └── GenerateDefaultDeck.gd        # EditorScript generating the 44 placeholder .tres files
 │   └── ui/
-│       └── CombatPrompt.gd               # Modal Monster engagement choice UI
+│       ├── CombatPrompt.gd               # Modal Monster engagement choice UI
+│       ├── DefeatScreen.gd               # Modal Defeat (Tombstone) summary & seed copy/replay
+│       └── VictoryScreen.gd              # Modal Victory summary, Overheal breakdown & seed copy/replay
 └── tests/
     ├── test_runner.tscn                  # Isolated component test scene (F6 / --headless)
     ├── TestRunner.gd                     # Zero-dependency assertion harness
@@ -86,9 +91,9 @@ scoundrel/
 
 ## Next three tasks
 
-1. **Phase 4A (End-of-Game Screens & Persistence):** Build `victory_screen.tscn`, `defeat_screen.tscn`, seed copy/replay, and `SaveManager.record_run()` persistence.
-2. **Phase 4B (Title Screen, Leaderboard & Seeded Runs):** Build `title_screen.tscn`, `high_scores.tscn`, custom seed input, Credits, and `Main.gd` navigation (completing Milestone `M3`).
-3. **Phase 3 (Illustrated Mobile UI):** Replace greybox placeholders with custom Monster/Weapon/Potion illustrations, portrait HUD, and `Tween` animations (Milestone `M2`).
+1. **Phase 4B (Title Screen, Leaderboard & Seeded Runs):** Build `title_screen.tscn`, `high_scores.tscn`, custom seed input, Credits, and `Main.gd` navigation (completing Milestone `M3`).
+2. **Phase 3 (Illustrated Mobile UI):** Replace greybox placeholders with custom Monster/Weapon/Potion illustrations, portrait HUD, and `Tween` animations (Milestone `M2`).
+3. **Phase 5 (Audio, Juice & Polish):** Add SFX/music, haptics, hit-stop, particles, and Settings modal with Classic (`<`) vs Relaxed (`<=`) toggle (Milestone `M4`).
 
 ## Blockers
 

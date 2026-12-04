@@ -41,7 +41,7 @@ Use these four words consistently across phase headings, milestones, and script 
 | **M0: Foundations & Components** | 0, 0.5 | Godot 4 mobile project, autoloads, data resources, core logic components | `v0.0.1` | `DONE` |
 | **M1: Playable Core Loop** | 1, 2 | 44-encounter deck, 4-slot room, flee rule, barehanded & weapon combat, degradation, potion cap | `v0.1.0` | `DONE` |
 | **M2: Illustrated Mobile UI** | 3 | Custom Monster/Weapon/Potion illustrations, portrait HUD, touch tap/drag UX, animations | `v0.2.0` | `TODO` |
-| **M3: Scoring & Meta Loop** | 4 | Win/Loss scoring, Overheal Bonus (max 30), Tombstone/Victory screens, local high scores, seeded runs | `v0.3.0` | `TODO` |
+| **M3: Scoring & Meta Loop** | 4 | Win/Loss scoring, Overheal Bonus (max 30), Tombstone/Victory screens, local high scores, seeded runs | `v0.3.0` | `IN_PROGRESS` |
 | **M4: Audio, Juice & Polish** | 5 | SFX, haptics, hit-stop, particles, difficulty toggle (`<` vs `<=`), credits screen | `v0.4.0` | `TODO` |
 | **M5: Mobile Export & Ship** | 6 | Android/iOS export presets, touch QA across aspect ratios, balancing, release build | `v1.0.0` | `TODO` |
 
@@ -192,7 +192,7 @@ Calculates final run score on Victory or Defeat.
 
 ---
 
-## Phase 4 — End-of-Game, Scoring & Persistence: `TODO`
+## Phase 4 — End-of-Game, Scoring & Persistence: `IN_PROGRESS`
 
 **Goal:** Complete the roguelike run loop with replayability and stat tracking.
 
