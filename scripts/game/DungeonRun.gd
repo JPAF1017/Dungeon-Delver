@@ -23,12 +23,15 @@ const DEFAULT_DECK_PATH: String = "res://data/dungeon_deck_default.tres"
 @onready var _flee_button: Button = %FleeButton
 @onready var _new_run_button: Button = %NewRunButton
 @onready var _combat_prompt: CombatPrompt = %CombatPrompt
+@onready var _victory_screen: VictoryScreen = %VictoryScreen
+@onready var _defeat_screen: DefeatScreen = %DefeatScreen
 
 var _tiles: Array[EncounterTile] = []
 var _run_finished: bool = false
 var _last_resolved_encounter: EncounterData = null
 var _active_combat_monster: MonsterData = null
 var _last_feedback: String = ""
+var _monsters_slain: int = 0
 
 
 func _ready() -> void:
@@ -72,6 +75,10 @@ func _ready() -> void:
 
 	_combat_prompt.weapon_chosen.connect(_on_combat_weapon_chosen)
 	_combat_prompt.barehanded_chosen.connect(_on_combat_barehanded_chosen)
+	_victory_screen.new_run_requested.connect(_on_new_run_pressed)
+	_victory_screen.replay_seed_requested.connect(_on_replay_seed_requested)
+	_defeat_screen.new_run_requested.connect(_on_new_run_pressed)
+	_defeat_screen.replay_seed_requested.connect(_on_replay_seed_requested)
 
 	_flee_button.pressed.connect(_on_flee_pressed)
 	_new_run_button.pressed.connect(_on_new_run_pressed)
@@ -87,7 +94,10 @@ func start_run(seed_value: int = -1) -> void:
 	_last_resolved_encounter = null
 	_active_combat_monster = null
 	_last_feedback = ""
+	_monsters_slain = 0
 	_combat_prompt.close()
+	_victory_screen.close()
+	_defeat_screen.close()
 
 	var strict_rule: bool = bool(SaveManager.get_setting("strict_weapon_degradation", true))
 	RunData.start_new_run(seed_value, strict_rule)
@@ -176,6 +186,7 @@ func _execute_monster_combat(slot_index: int, use_weapon: bool) -> void:
 
 	if health_component.is_dead():
 		return
+	_monsters_slain += 1
 
 	_active_combat_monster = null
 	if not use_weapon:
@@ -194,6 +205,10 @@ func _on_flee_pressed() -> void:
 
 func _on_new_run_pressed() -> void:
 	start_run()
+
+
+func _on_replay_seed_requested(seed_value: int) -> void:
+	start_run(seed_value)
 
 
 func _on_room_dealt(slots: Array[EncounterData]) -> void:
@@ -233,6 +248,7 @@ func _on_room_completed(carryover: EncounterData) -> void:
 			health_component.current_hp,
 			_last_resolved_encounter
 		)
+		var is_new_best: bool = _record_run_result(true, final_score)
 		if final_score > health_component.max_hp:
 			_last_feedback = "VICTORY! Score: %d (Overheal Bonus!)" % final_score
 		else:
@@ -241,6 +257,15 @@ func _on_room_completed(carryover: EncounterData) -> void:
 		GameState.transition_to(GameState.State.VICTORY)
 		EventBus.run_ended.emit(true, final_score)
 		_refresh_hud()
+		_victory_screen.show_victory(
+			final_score,
+			health_component.current_hp,
+			health_component.max_hp,
+			_last_resolved_encounter as PotionData,
+			_monsters_slain,
+			RunData.current_seed,
+			is_new_best
+		)
 		return
 
 	RunData.advance_turn(false)
@@ -264,10 +289,17 @@ func _on_player_died() -> void:
 		if encounter is MonsterData:
 			remaining_monsters.append(encounter as MonsterData)
 
+	var remaining_power_sum: int = 0
+	for monster: MonsterData in remaining_monsters:
+		if monster != null:
+			remaining_power_sum += monster.power_value
+
 	var final_score: int = scoring_component.calculate_defeat_score(
 		health_component.current_hp,
 		remaining_monsters
 	)
+	var is_new_best: bool = _record_run_result(false, final_score)
+
 	for tile: EncounterTile in _tiles:
 		tile.set_interactable(false)
 
@@ -282,6 +314,32 @@ func _on_player_died() -> void:
 	EventBus.player_died.emit()
 	EventBus.run_ended.emit(false, final_score)
 	_refresh_hud()
+	_defeat_screen.show_defeat(
+		final_score,
+		_active_combat_monster,
+		remaining_monsters.size(),
+		remaining_power_sum,
+		_monsters_slain,
+		RunData.current_seed,
+		is_new_best
+	)
+
+
+func _record_run_result(is_victory: bool, final_score: int) -> bool:
+	var stats: Dictionary = SaveManager.get_stats()
+	var previous_best: int = int(stats.get("best_score", -9999))
+	var is_new_best: bool = final_score > previous_best
+
+	SaveManager.record_run({
+		"score": final_score,
+		"victory": is_victory,
+		"monsters_slain": _monsters_slain,
+		"seed": RunData.current_seed,
+		"turns": RunData.turn_count,
+		"strict_rule": RunData.strict_weapon_degradation,
+		"timestamp": Time.get_datetime_string_from_system(),
+	})
+	return is_new_best
 
 
 func _on_weapon_equipped(weapon: WeaponData, discarded_items: Array[EncounterData]) -> void:
